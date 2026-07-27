@@ -7,50 +7,34 @@ execute:
   echo: false
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
-
-```{r}
-1 + 1
-```
-
-You can add options to executable code like this
-
-```{r}
-#| echo: false
-2 * 2
-```
-
-The `echo: false` option disables the printing of code (only output is displayed).
-
 ```{r}
 #| message: false
 library(tidyverse)
 library(primer.data)
+library(tidymodels)
+library(broom)
+library(marginaleffects)
 ```
 
 ```{r}
-trains |>
-  ggplot(aes(x = treatment, y = att_end)) +
-  geom_jitter(width = 0.15, alpha = 0.4) +
-  stat_summary(fun = mean, geom = "point", size = 4, color = "steelblue") +
+#| cache: true
+fit_att <- linear_reg(engine = "lm") |>
+  fit(att_end ~ treatment, data = trains)
+```
+
+```{r}
+plot_predictions(fit_att, condition = "treatment", draw = FALSE) |>
+  ggplot(aes(x = treatment, y = estimate)) +
+  geom_pointrange(aes(ymin = conf.low, ymax = conf.high),
+                  color = "grey20", size = 1.1) +
   labs(
-    title = "Individual Immigration Attitudes by Treatment Group",
-    subtitle = "Blue dot = group mean; Treated mean is about 1.5 points higher",
+    title = "Causal Effect of Spanish-Speaker Exposure on Immigration Attitudes",
+    subtitle = "Treated commuters score about 1.5 points higher on the 3-15 scale",
     x = "Treatment Assignment",
-    y = "Attitude Score (3-15 scale)",
+    y = "Expected Attitude Score",
     caption = "Source: Enos (2014) via primer.data"
   ) +
   theme_minimal()
 ```
 
-```{r}
-glimpse(trains)
-```
-
-Attitudes toward immigration respond to brief encounters with speakers of another language, at least in the short run. Using data from Ryan Enos's January 2012 randomized experiment on Boston-area Metra platforms (115 commuters, randomly assigned to exposure or non-exposure to Spanish-speaking confederates for two weeks), we estimate the average causal effect of that exposure on anti-immigration attitudes.
+Attitudes toward immigration respond to brief encounters with speakers of another language, at least in the short run. Using data from Ryan Enos's January 2012 randomized experiment on Boston-area Metra platforms (115 commuters, randomly assigned to exposure or non-exposure to Spanish-speaking confederates for two weeks), we estimate the average causal effect of that exposure on anti-immigration attitudes. The experiment was run on Boston-area Metra commuters, a population that is plausibly different from the Georgia voters our candidate actually cares about --- the estimated effect may not transfer. We model immigration attitudes as a linear function of exposure to Spanish-speakers. We estimate that the average causal effect of two weeks of Spanish-speaker exposure on the 3-to-15 immigration-attitude scale is about 1.55 points, with a 95% confidence interval from 0.51 to 2.58. The experiment was run on 115 Boston-area Metra commuters --- not a random sample and not the Georgia voters our candidate cares about, so the causal effect estimated here may not transfer, and the confidence interval should probably be wider than the model's nominal 0.51 to 2.58, because neither the representativeness of the sample nor the validity of a one-time survey as a measure of "real" attitudes is accounted for in the model's standard error.

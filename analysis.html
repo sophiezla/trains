@@ -73,56 +73,16 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="quarto" class="level2">
-<h2 class="anchored" data-anchor-id="quarto">Quarto</h2>
-<p>Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <a href="https://quarto.org" class="uri">https://quarto.org</a>.</p>
-</section>
-<section id="running-code" class="level2">
-<h2 class="anchored" data-anchor-id="running-code">Running Code</h2>
-<p>When you click the <strong>Render</strong> button a document will be generated that includes both content and the output of embedded code. You can embed code like this:</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
-</div>
-</div>
-<p>You can add options to executable code like this</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 4</code></pre>
-</div>
-</div>
-<p>The <code>echo: false</code> option disables the printing of code (only output is displayed).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 115
-Columns: 14
-$ treatment      &lt;fct&gt; Treated, Treated, Treated, Treated, Control, Treated, C…
-$ att_start      &lt;dbl&gt; 11, 9, 3, 11, 8, 13, 13, 10, 12, 9, 10, 11, 13, 6, 8, 1…
-$ att_end        &lt;dbl&gt; 11, 10, 5, 11, 5, 13, 13, 11, 12, 10, 9, 9, 13, 7, 8, 1…
-$ sex            &lt;chr&gt; "Female", "Female", "Male", "Male", "Male", "Female", "…
-$ race           &lt;chr&gt; "White", "White", "White", "White", "White", "White", "…
-$ liberal        &lt;lgl&gt; FALSE, FALSE, TRUE, FALSE, TRUE, FALSE, FALSE, FALSE, F…
-$ party          &lt;chr&gt; "Democrat", "Republican", "Democrat", "Democrat", "Demo…
-$ age            &lt;int&gt; 31, 34, 63, 45, 55, 37, 53, 36, 54, 42, 33, 50, 24, 40,…
-$ income         &lt;dbl&gt; 135000, 105000, 135000, 300000, 135000, 87500, 87500, 1…
-$ line           &lt;chr&gt; "Framingham", "Framingham", "Framingham", "Framingham",…
-$ station        &lt;chr&gt; "Grafton", "Southborough", "Grafton", "Grafton", "Graft…
-$ hisp_perc      &lt;dbl&gt; 0.0264, 0.0154, 0.0191, 0.0191, 0.0191, 0.0231, 0.0304,…
-$ ideology_start &lt;int&gt; 3, 4, 1, 4, 2, 5, 5, 4, 4, 4, 3, 5, 4, 1, 2, 2, 3, 4, 2…
-$ ideology_end   &lt;int&gt; 3, 4, 2, 4, 2, 5, 5, 4, 3, 4, 3, 4, 4, 1, 2, 3, 3, 1, 2…</code></pre>
-</div>
-</div>
-<p>Attitudes toward immigration respond to brief encounters with speakers of another language, at least in the short run. Using data from Ryan Enos’s January 2012 randomized experiment on Boston-area Metra platforms (115 commuters, randomly assigned to exposure or non-exposure to Spanish-speaking confederates for two weeks), we estimate the average causal effect of that exposure on anti-immigration attitudes.</p>
-</section>
+<p>Attitudes toward immigration respond to brief encounters with speakers of another language, at least in the short run. Using data from Ryan Enos’s January 2012 randomized experiment on Boston-area Metra platforms (115 commuters, randomly assigned to exposure or non-exposure to Spanish-speaking confederates for two weeks), we estimate the average causal effect of that exposure on anti-immigration attitudes. The experiment was run on Boston-area Metra commuters, a population that is plausibly different from the Georgia voters our candidate actually cares about — the estimated effect may not transfer. We model immigration attitudes as a linear function of exposure to Spanish-speakers. We estimate that the average causal effect of two weeks of Spanish-speaker exposure on the 3-to-15 immigration-attitude scale is about 1.55 points, with a 95% confidence interval from 0.51 to 2.58. The experiment was run on 115 Boston-area Metra commuters — not a random sample and not the Georgia voters our candidate cares about, so the causal effect estimated here may not transfer, and the confidence interval should probably be wider than the model’s nominal 0.51 to 2.58, because neither the representativeness of the sample nor the validity of a one-time survey as a measure of “real” attitudes is accounted for in the model’s standard error.</p>
 
 </main>
 <!-- /main column -->
